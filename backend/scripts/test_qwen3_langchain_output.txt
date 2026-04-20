@@ -1,0 +1,961 @@
+
+======================== test_config ========================
+{
+  "model": "qwen3-max",
+  "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "langchain_class": "langchain_openai.ChatOpenAI",
+  "notes": [
+    "This script tests invoke, stream, tool calling, and stream+tool calling.",
+    "The API key is read from DASHSCOPE_API_KEY at runtime and is not written to disk."
+  ]
+}
+
+======================== basic_invoke_message ========================
+{
+  "type": "ai",
+  "data": {
+    "content": "qwen3-max 在此测试中用于提供高性能的推理能力，以评估其在复杂任务中的表现。",
+    "additional_kwargs": {
+      "refusal": null
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 24,
+        "prompt_tokens": 33,
+        "total_tokens": 57,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "qwen3-max",
+      "system_fingerprint": null,
+      "id": "chatcmpl-f373c499-7399-9972-a80d-264ea860e77e",
+      "finish_reason": "stop",
+      "logprobs": null
+    },
+    "type": "ai",
+    "name": null,
+    "id": "lc_run--019daa31-9757-7182-9675-e89a70854ded-0",
+    "tool_calls": [],
+    "invalid_tool_calls": [],
+    "usage_metadata": {
+      "input_tokens": 33,
+      "output_tokens": 24,
+      "total_tokens": 57,
+      "input_token_details": {
+        "cache_read": 0
+      },
+      "output_token_details": {}
+    }
+  },
+  "python_type": "AIMessage",
+  "content": "qwen3-max 在此测试中用于提供高性能的推理能力，以评估其在复杂任务中的表现。",
+  "additional_kwargs": {
+    "refusal": null
+  },
+  "response_metadata": {
+    "token_usage": {
+      "completion_tokens": 24,
+      "prompt_tokens": 33,
+      "total_tokens": 57,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0
+      }
+    },
+    "model_provider": "openai",
+    "model_name": "qwen3-max",
+    "system_fingerprint": null,
+    "id": "chatcmpl-f373c499-7399-9972-a80d-264ea860e77e",
+    "finish_reason": "stop",
+    "logprobs": null
+  },
+  "usage_metadata": {
+    "input_tokens": 33,
+    "output_tokens": 24,
+    "total_tokens": 57,
+    "input_token_details": {
+      "cache_read": 0
+    },
+    "output_token_details": {}
+  },
+  "tool_calls": [],
+  "invalid_tool_calls": [],
+  "tool_call_chunks": [],
+  "id": "lc_run--019daa31-9757-7182-9675-e89a70854ded-0"
+}
+
+======================== stream_text_chunks ========================
+[
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "model_provider": "openai"
+      },
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null,
+      "tool_call_chunks": [],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {
+      "model_provider": "openai"
+    },
+    "usage_metadata": null,
+    "tool_calls": [],
+    "invalid_tool_calls": [],
+    "tool_call_chunks": [],
+    "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "正在",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "model_provider": "openai"
+      },
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null,
+      "tool_call_chunks": [],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": "正在",
+    "additional_kwargs": {},
+    "response_metadata": {
+      "model_provider": "openai"
+    },
+    "usage_metadata": null,
+    "tool_calls": [],
+    "invalid_tool_calls": [],
+    "tool_call_chunks": [],
+    "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "测试 LangChain",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "model_provider": "openai"
+      },
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null,
+      "tool_call_chunks": [],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": "测试 LangChain",
+    "additional_kwargs": {},
+    "response_metadata": {
+      "model_provider": "openai"
+    },
+    "usage_metadata": null,
+    "tool_calls": [],
+    "invalid_tool_calls": [],
+    "tool_call_chunks": [],
+    "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": " 与 qwen3-max",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "model_provider": "openai"
+      },
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null,
+      "tool_call_chunks": [],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": " 与 qwen3-max",
+    "additional_kwargs": {},
+    "response_metadata": {
+      "model_provider": "openai"
+    },
+    "usage_metadata": null,
+    "tool_calls": [],
+    "invalid_tool_calls": [],
+    "tool_call_chunks": [],
+    "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": " 的连通性……",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "model_provider": "openai"
+      },
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null,
+      "tool_call_chunks": [],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": " 的连通性……",
+    "additional_kwargs": {},
+    "response_metadata": {
+      "model_provider": "openai"
+    },
+    "usage_metadata": null,
+    "tool_calls": [],
+    "invalid_tool_calls": [],
+    "tool_call_chunks": [],
+    "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "finish_reason": "stop",
+        "model_name": "qwen3-max",
+        "model_provider": "openai"
+      },
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null,
+      "tool_call_chunks": [],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {
+      "finish_reason": "stop",
+      "model_name": "qwen3-max",
+      "model_provider": "openai"
+    },
+    "usage_metadata": null,
+    "tool_calls": [],
+    "invalid_tool_calls": [],
+    "tool_call_chunks": [],
+    "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 45,
+        "output_tokens": 15,
+        "total_tokens": 60,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {}
+      },
+      "tool_call_chunks": [],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {},
+    "usage_metadata": {
+      "input_tokens": 45,
+      "output_tokens": 15,
+      "total_tokens": 60,
+      "input_token_details": {
+        "cache_read": 0
+      },
+      "output_token_details": {}
+    },
+    "tool_calls": [],
+    "invalid_tool_calls": [],
+    "tool_call_chunks": [],
+    "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null,
+      "tool_call_chunks": [],
+      "chunk_position": "last"
+    },
+    "python_type": "AIMessageChunk",
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {},
+    "usage_metadata": null,
+    "tool_calls": [],
+    "invalid_tool_calls": [],
+    "tool_call_chunks": [],
+    "id": "lc_run--019daa31-9d07-7fd1-8aa9-49191fdccdfa"
+  }
+]
+
+======================== tool_call_message ========================
+{
+  "type": "ai",
+  "data": {
+    "content": "",
+    "additional_kwargs": {
+      "refusal": null
+    },
+    "response_metadata": {
+      "token_usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 322,
+        "total_tokens": 354,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 256
+        }
+      },
+      "model_provider": "openai",
+      "model_name": "qwen3-max",
+      "system_fingerprint": null,
+      "id": "chatcmpl-0185cd96-de65-9d9d-ae36-662807e781d1",
+      "finish_reason": "tool_calls",
+      "logprobs": null
+    },
+    "type": "ai",
+    "name": null,
+    "id": "lc_run--019daa31-a0cc-7512-9519-78baf3b872d6-0",
+    "tool_calls": [
+      {
+        "name": "get_sales_report",
+        "args": {
+          "region": "华东",
+          "metric": "营收"
+        },
+        "id": "call_ecc00d4e2f3c452c99a64cd4",
+        "type": "tool_call"
+      }
+    ],
+    "invalid_tool_calls": [],
+    "usage_metadata": {
+      "input_tokens": 322,
+      "output_tokens": 32,
+      "total_tokens": 354,
+      "input_token_details": {
+        "cache_read": 256
+      },
+      "output_token_details": {}
+    }
+  },
+  "python_type": "AIMessage",
+  "content": "",
+  "additional_kwargs": {
+    "refusal": null
+  },
+  "response_metadata": {
+    "token_usage": {
+      "completion_tokens": 32,
+      "prompt_tokens": 322,
+      "total_tokens": 354,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 256
+      }
+    },
+    "model_provider": "openai",
+    "model_name": "qwen3-max",
+    "system_fingerprint": null,
+    "id": "chatcmpl-0185cd96-de65-9d9d-ae36-662807e781d1",
+    "finish_reason": "tool_calls",
+    "logprobs": null
+  },
+  "usage_metadata": {
+    "input_tokens": 322,
+    "output_tokens": 32,
+    "total_tokens": 354,
+    "input_token_details": {
+      "cache_read": 256
+    },
+    "output_token_details": {}
+  },
+  "tool_calls": [
+    {
+      "name": "get_sales_report",
+      "args": {
+        "region": "华东",
+        "metric": "营收"
+      },
+      "id": "call_ecc00d4e2f3c452c99a64cd4",
+      "type": "tool_call"
+    }
+  ],
+  "invalid_tool_calls": [],
+  "tool_call_chunks": [],
+  "id": "lc_run--019daa31-a0cc-7512-9519-78baf3b872d6-0"
+}
+
+======================== stream_tool_call_chunks ========================
+[
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "model_provider": "openai"
+      },
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6",
+      "tool_calls": [
+        {
+          "name": "get_sales_report",
+          "args": {},
+          "id": "call_fd3d11acd17a4a7c825f848a",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": null,
+      "tool_call_chunks": [
+        {
+          "name": "get_sales_report",
+          "args": "",
+          "id": "call_fd3d11acd17a4a7c825f848a",
+          "index": 0,
+          "type": "tool_call_chunk"
+        }
+      ],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {
+      "model_provider": "openai"
+    },
+    "usage_metadata": null,
+    "tool_calls": [
+      {
+        "name": "get_sales_report",
+        "args": {},
+        "id": "call_fd3d11acd17a4a7c825f848a",
+        "type": "tool_call"
+      }
+    ],
+    "invalid_tool_calls": [],
+    "tool_call_chunks": [
+      {
+        "name": "get_sales_report",
+        "args": "",
+        "id": "call_fd3d11acd17a4a7c825f848a",
+        "index": 0,
+        "type": "tool_call_chunk"
+      }
+    ],
+    "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "model_provider": "openai"
+      },
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6",
+      "tool_calls": [
+        {
+          "name": "",
+          "args": {},
+          "id": "call_fd3d11acd17a4a7c825f848a",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": null,
+      "tool_call_chunks": [
+        {
+          "name": "",
+          "args": "",
+          "id": "call_fd3d11acd17a4a7c825f848a",
+          "index": 0,
+          "type": "tool_call_chunk"
+        }
+      ],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {
+      "model_provider": "openai"
+    },
+    "usage_metadata": null,
+    "tool_calls": [
+      {
+        "name": "",
+        "args": {},
+        "id": "call_fd3d11acd17a4a7c825f848a",
+        "type": "tool_call"
+      }
+    ],
+    "invalid_tool_calls": [],
+    "tool_call_chunks": [
+      {
+        "name": "",
+        "args": "",
+        "id": "call_fd3d11acd17a4a7c825f848a",
+        "index": 0,
+        "type": "tool_call_chunk"
+      }
+    ],
+    "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "model_provider": "openai"
+      },
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6",
+      "tool_calls": [
+        {
+          "name": "",
+          "args": {},
+          "id": "",
+          "type": "tool_call"
+        }
+      ],
+      "invalid_tool_calls": [],
+      "usage_metadata": null,
+      "tool_call_chunks": [
+        {
+          "name": null,
+          "args": "{\"region\": ",
+          "id": "",
+          "index": 0,
+          "type": "tool_call_chunk"
+        }
+      ],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {
+      "model_provider": "openai"
+    },
+    "usage_metadata": null,
+    "tool_calls": [
+      {
+        "name": "",
+        "args": {},
+        "id": "",
+        "type": "tool_call"
+      }
+    ],
+    "invalid_tool_calls": [],
+    "tool_call_chunks": [
+      {
+        "name": null,
+        "args": "{\"region\": ",
+        "id": "",
+        "index": 0,
+        "type": "tool_call_chunk"
+      }
+    ],
+    "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "model_provider": "openai"
+      },
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6",
+      "tool_calls": [],
+      "invalid_tool_calls": [
+        {
+          "name": null,
+          "args": "\"华南\"",
+          "id": "",
+          "error": null,
+          "type": "invalid_tool_call"
+        }
+      ],
+      "usage_metadata": null,
+      "tool_call_chunks": [
+        {
+          "name": null,
+          "args": "\"华南\"",
+          "id": "",
+          "index": 0,
+          "type": "tool_call_chunk"
+        }
+      ],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {
+      "model_provider": "openai"
+    },
+    "usage_metadata": null,
+    "tool_calls": [],
+    "invalid_tool_calls": [
+      {
+        "name": null,
+        "args": "\"华南\"",
+        "id": "",
+        "error": null,
+        "type": "invalid_tool_call"
+      }
+    ],
+    "tool_call_chunks": [
+      {
+        "name": null,
+        "args": "\"华南\"",
+        "id": "",
+        "index": 0,
+        "type": "tool_call_chunk"
+      }
+    ],
+    "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "model_provider": "openai"
+      },
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6",
+      "tool_calls": [],
+      "invalid_tool_calls": [
+        {
+          "name": null,
+          "args": ", \"metric\": \"留存",
+          "id": "",
+          "error": null,
+          "type": "invalid_tool_call"
+        }
+      ],
+      "usage_metadata": null,
+      "tool_call_chunks": [
+        {
+          "name": null,
+          "args": ", \"metric\": \"留存",
+          "id": "",
+          "index": 0,
+          "type": "tool_call_chunk"
+        }
+      ],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {
+      "model_provider": "openai"
+    },
+    "usage_metadata": null,
+    "tool_calls": [],
+    "invalid_tool_calls": [
+      {
+        "name": null,
+        "args": ", \"metric\": \"留存",
+        "id": "",
+        "error": null,
+        "type": "invalid_tool_call"
+      }
+    ],
+    "tool_call_chunks": [
+      {
+        "name": null,
+        "args": ", \"metric\": \"留存",
+        "id": "",
+        "index": 0,
+        "type": "tool_call_chunk"
+      }
+    ],
+    "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "model_provider": "openai"
+      },
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6",
+      "tool_calls": [],
+      "invalid_tool_calls": [
+        {
+          "name": null,
+          "args": "率\"",
+          "id": "",
+          "error": null,
+          "type": "invalid_tool_call"
+        }
+      ],
+      "usage_metadata": null,
+      "tool_call_chunks": [
+        {
+          "name": null,
+          "args": "率\"",
+          "id": "",
+          "index": 0,
+          "type": "tool_call_chunk"
+        }
+      ],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {
+      "model_provider": "openai"
+    },
+    "usage_metadata": null,
+    "tool_calls": [],
+    "invalid_tool_calls": [
+      {
+        "name": null,
+        "args": "率\"",
+        "id": "",
+        "error": null,
+        "type": "invalid_tool_call"
+      }
+    ],
+    "tool_call_chunks": [
+      {
+        "name": null,
+        "args": "率\"",
+        "id": "",
+        "index": 0,
+        "type": "tool_call_chunk"
+      }
+    ],
+    "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "model_provider": "openai"
+      },
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6",
+      "tool_calls": [],
+      "invalid_tool_calls": [
+        {
+          "name": null,
+          "args": "}",
+          "id": "",
+          "error": null,
+          "type": "invalid_tool_call"
+        }
+      ],
+      "usage_metadata": null,
+      "tool_call_chunks": [
+        {
+          "name": null,
+          "args": "}",
+          "id": "",
+          "index": 0,
+          "type": "tool_call_chunk"
+        }
+      ],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {
+      "model_provider": "openai"
+    },
+    "usage_metadata": null,
+    "tool_calls": [],
+    "invalid_tool_calls": [
+      {
+        "name": null,
+        "args": "}",
+        "id": "",
+        "error": null,
+        "type": "invalid_tool_call"
+      }
+    ],
+    "tool_call_chunks": [
+      {
+        "name": null,
+        "args": "}",
+        "id": "",
+        "index": 0,
+        "type": "tool_call_chunk"
+      }
+    ],
+    "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "",
+      "additional_kwargs": {},
+      "response_metadata": {
+        "finish_reason": "tool_calls",
+        "model_name": "qwen3-max",
+        "model_provider": "openai"
+      },
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null,
+      "tool_call_chunks": [],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {
+      "finish_reason": "tool_calls",
+      "model_name": "qwen3-max",
+      "model_provider": "openai"
+    },
+    "usage_metadata": null,
+    "tool_calls": [],
+    "invalid_tool_calls": [],
+    "tool_call_chunks": [],
+    "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": {
+        "input_tokens": 323,
+        "output_tokens": 33,
+        "total_tokens": 356,
+        "input_token_details": {
+          "cache_read": 256
+        },
+        "output_token_details": {}
+      },
+      "tool_call_chunks": [],
+      "chunk_position": null
+    },
+    "python_type": "AIMessageChunk",
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {},
+    "usage_metadata": {
+      "input_tokens": 323,
+      "output_tokens": 33,
+      "total_tokens": 356,
+      "input_token_details": {
+        "cache_read": 256
+      },
+      "output_token_details": {}
+    },
+    "tool_calls": [],
+    "invalid_tool_calls": [],
+    "tool_call_chunks": [],
+    "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6"
+  },
+  {
+    "type": "AIMessageChunk",
+    "data": {
+      "content": "",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "AIMessageChunk",
+      "name": null,
+      "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6",
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null,
+      "tool_call_chunks": [],
+      "chunk_position": "last"
+    },
+    "python_type": "AIMessageChunk",
+    "content": "",
+    "additional_kwargs": {},
+    "response_metadata": {},
+    "usage_metadata": null,
+    "tool_calls": [],
+    "invalid_tool_calls": [],
+    "tool_call_chunks": [],
+    "id": "lc_run--019daa31-a74c-7e21-9faa-ca286b2c41a6"
+  }
+]
