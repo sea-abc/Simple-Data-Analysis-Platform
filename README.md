@@ -65,20 +65,28 @@
 
 ## 配置说明
 
-后端使用 `backend/.env` 读取配置。
+后端使用仓库里的 `backend/.env` 读取配置。
 
 项目开发时通常至少需要保证下面这项可用：
 
 ```env
-DASHSCOPE_API_KEY=你的真实密钥
+DASHSCOPE_API_KEY=这里输入你的api key
 ```
 
-如果项目里已经存在 `backend/.env`，直接修改其中的密钥即可。
+首次使用时，直接打开 `backend/.env`，把占位内容改成你自己的真实密钥即可。
 
 说明：
 
-- `.env` 不应上传到 GitHub
+- 仓库中提交的是可公开分享的模板版 `backend/.env`
+- 你本地使用时，只需要把 `DASHSCOPE_API_KEY` 改成自己的值
 - 代码中不需要硬编码 API Key
+
+推荐操作步骤：
+
+1. 打开 `backend/.env`
+2. 找到 `DASHSCOPE_API_KEY=这里输入你的api key`
+3. 替换成你自己的真实 API Key
+4. 保存后再启动后端服务
 
 ## 一键安装与启动
 
@@ -140,6 +148,8 @@ python -m venv .venv
 cd backend
 "/root/autodl-tmp/数据分析平台/.venv/bin/uvicorn" app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
+
+启动前请先确认 `backend/.env` 中的 API Key 已经替换完成。
 
 ### 前端
 
@@ -312,9 +322,10 @@ Ctrl + C
 - `.gitignore`
 - `Makefile`
 
-但不要提交：
+通常不要提交：
 
-- `backend/.env`
 - 本地数据库缓存文件中的敏感数据
 - 虚拟环境目录
 - `node_modules`
+
+本项目仓库中的 `backend/.env` 是已经脱敏后的模板文件，可以保留；如果你后续改成自己的真实密钥，请不要把真实密钥再次提交上去。
